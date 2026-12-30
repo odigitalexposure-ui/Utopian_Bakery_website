@@ -44,14 +44,60 @@ const fallbackScenes = [
 const SCENE_DURATION_MS = 2000;
 
 const goldMotes = [
-  { left: '58%', top: '24%', size: 3, delay: 0, dur: 9 },
-  { left: '72%', top: '38%', size: 2.5, delay: 1.4, dur: 11 },
-  { left: '84%', top: '28%', size: 2, delay: 2.8, dur: 10 },
-  { left: '64%', top: '62%', size: 3, delay: 0.8, dur: 12 },
-  { left: '78%', top: '70%', size: 2, delay: 3.5, dur: 9.5 },
-  { left: '90%', top: '54%', size: 2.5, delay: 1.9, dur: 10.5 },
-  { left: '52%', top: '44%', size: 2, delay: 4.1, dur: 13 },
+  { id: 'mote-1', left: '58%', top: '24%', size: 3, delay: 0, dur: 9 },
+  { id: 'mote-2', left: '72%', top: '38%', size: 2.5, delay: 1.4, dur: 11 },
+  { id: 'mote-3', left: '84%', top: '28%', size: 2, delay: 2.8, dur: 10 },
+  { id: 'mote-4', left: '64%', top: '62%', size: 3, delay: 0.8, dur: 12 },
+  { id: 'mote-5', left: '78%', top: '70%', size: 2, delay: 3.5, dur: 9.5 },
+  { id: 'mote-6', left: '90%', top: '54%', size: 2.5, delay: 1.9, dur: 10.5 },
+  { id: 'mote-7', left: '52%', top: '44%', size: 2, delay: 4.1, dur: 13 },
 ];
+
+function getSlideScale(shouldReduceMotion, isActive) {
+  if (shouldReduceMotion || isActive) return 1;
+  return 1.05;
+}
+
+function MobileHeroCard({ sceneIndex, shouldReduceMotion, easeLuxury }) {
+  return (
+    <motion.div
+      initial={shouldReduceMotion ? false : { opacity: 0, y: 18, scale: 0.97 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      transition={{ duration: 0.75, delay: 0.32, ease: easeLuxury }}
+      className="mt-5 md:hidden"
+    >
+      <div className="luxury-card-border">
+        <div className="overflow-hidden rounded-[calc(var(--radius-md)-2px)] bg-[#240D15] p-1.5 shadow-[0_22px_52px_-18px_rgba(0,0,0,0.65)]">
+          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[var(--radius-sm)]">
+            {fallbackScenes.map((scene, i) => {
+              const isActive = i === sceneIndex;
+              return (
+                <motion.img
+                  key={scene.id}
+                  src={scene.src}
+                  alt={scene.alt}
+                  fetchPriority={i === 0 ? 'high' : 'auto'}
+                  decoding="sync"
+                  aria-hidden={!isActive}
+                  initial={false}
+                  animate={{
+                    opacity: isActive ? 1 : 0,
+                    scale: getSlideScale(shouldReduceMotion, isActive),
+                  }}
+                  transition={{
+                    opacity: { duration: 0.55, ease: easeLuxury },
+                    scale: { duration: 0.75, ease: easeLuxury },
+                  }}
+                  className="absolute inset-0 h-full w-full object-cover object-right"
+                />
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </motion.div>
+  );
+}
 
 export default function HeroVideo() {
   const shouldReduceMotion = useReducedMotion();
@@ -103,10 +149,10 @@ export default function HeroVideo() {
       aria-label="Utopian Bakery Hero"
       className="relative flex min-h-[100svh] w-full items-center overflow-hidden bg-[#1B0910] lg:h-[100svh] lg:min-h-[600px]"
     >
-      {/* Background Media Layer with Parallax */}
+      {/* Background Media Layer with Parallax (full-bleed on desktop; subtle velvet backdrop behind card on mobile) */}
       <motion.div
         style={shouldReduceMotion ? undefined : { y: bgParallaxY }}
-        className="absolute inset-0 -top-[6%] h-[112%] w-full"
+        className="absolute inset-0 -top-[6%] hidden h-[112%] w-full md:block"
       >
         {/* Ambient 3-Act Luxury Keyframe Fallback (shown until real hero.mp4 is supplied) */}
         <AnimatePresence mode="sync">
@@ -160,10 +206,20 @@ export default function HeroVideo() {
         )}
       </motion.div>
 
-      {/* Atmospheric Luxury Lighting & Contrast Veils */}
+      {/* Mobile-only rich velvet ambient glow background */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
+        className="pointer-events-none absolute inset-0 md:hidden"
+        style={{
+          background:
+            'radial-gradient(ellipse at 50% 38%, rgba(185, 147, 90, 0.22) 0%, rgba(53, 21, 31, 0.85) 45%, #1B0910 100%)',
+        }}
+      />
+
+      {/* Atmospheric Luxury Lighting & Contrast Veils (Desktop) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 hidden md:block"
         style={{
           background:
             'linear-gradient(96deg, rgba(24, 8, 14, 0.94) 0%, rgba(42, 15, 24, 0.80) 38%, rgba(36, 13, 21, 0.34) 68%, rgba(18, 7, 11, 0.28) 100%)',
@@ -194,7 +250,7 @@ export default function HeroVideo() {
         >
           {goldMotes.map((mote, i) => (
             <motion.span
-              key={i}
+              key={mote.id}
               className="absolute rounded-full bg-[#E5C896]"
               style={{
                 left: mote.left,
@@ -289,12 +345,19 @@ export default function HeroVideo() {
             </span>
           </h1>
 
+          {/* Mobile-only Luxury Card-Based Hero Showcase */}
+          <MobileHeroCard
+            sceneIndex={sceneIndex}
+            shouldReduceMotion={shouldReduceMotion}
+            easeLuxury={easeLuxury}
+          />
+
           {/* Subheading */}
           <motion.p
             initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.85, delay: 0.36, ease: easeLuxury }}
-            className="mt-3 font-serif-accent text-[clamp(1.05rem,1.7vw,1.35rem)] italic leading-snug text-[#F5EBDD]/95"
+            className="mt-5 font-serif-accent text-[clamp(1.05rem,1.7vw,1.35rem)] italic leading-snug text-[#F5EBDD]/95 md:mt-3"
           >
             {business.tagline}
           </motion.p>
@@ -314,11 +377,11 @@ export default function HeroVideo() {
             initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.6, ease: easeLuxury }}
-            className="mt-6 flex flex-wrap items-center gap-3.5"
+            className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5"
           >
             <Link
               to="/services"
-              className="btn-gold shadow-[0_14px_38px_-14px_rgba(185,147,90,0.65)]"
+              className="btn-gold w-full shadow-[0_14px_38px_-14px_rgba(185,147,90,0.65)] sm:w-auto"
             >
               Explore Our Creations
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -327,7 +390,7 @@ export default function HeroVideo() {
               href={business.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-outline-light bg-[#240D15]/35 backdrop-blur-sm"
+              className="btn-outline-light w-full bg-[#240D15]/35 backdrop-blur-sm sm:w-auto"
             >
               <WhatsAppIcon className="h-4 w-4" />
               Enquire on WhatsApp
