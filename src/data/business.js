@@ -56,9 +56,10 @@ export const business = {
     canonicalUrl: '',
   },
 
-  // Social media profiles (blank until verified URLs are provided — do not render dead links)
+  // Social media profiles (only verified URLs are rendered)
   social: {
-    instagram: '',
+    instagram:
+      'https://www.instagram.com/chandana_homebaker?dmpr=ZDM1M2x2MTU0ajRr&utm_source=qr',
     google: '',
     facebook: '',
   },

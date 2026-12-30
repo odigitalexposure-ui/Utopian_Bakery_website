@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { Instagram, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import BrandLogo from '../common/BrandLogo';
 import { business } from '../../data/business';
 
@@ -92,15 +92,30 @@ export default function Footer() {
               </li>
             </ul>
 
-            <a
-              href={business.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-gold mt-6"
-            >
-              <MessageCircle className="h-4 w-4" aria-hidden="true" />
-              Enquire on WhatsApp
-            </a>
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <a
+                href={business.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-gold"
+              >
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                Enquire on WhatsApp
+              </a>
+
+              {business.social.instagram && (
+                <a
+                  href={business.social.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Follow Utopian Bakery on Instagram"
+                  className="btn-outline-light"
+                >
+                  <Instagram className="h-4 w-4" aria-hidden="true" />
+                  Instagram
+                </a>
+              )}
+            </div>
           </div>
         </div>
 

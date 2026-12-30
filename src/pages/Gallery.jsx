@@ -126,6 +126,10 @@ export default function Gallery() {
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                style={{
+                  contentVisibility: 'auto',
+                  containIntrinsicSize: '360px 240px',
+                }}
                 className="group overflow-hidden rounded-[var(--radius-md)] border border-[#B9935A]/25 bg-[#35151F] shadow-[var(--shadow-soft)]"
               >
                 <button
@@ -139,6 +143,7 @@ export default function Gallery() {
                       src={item.src}
                       alt={item.alt}
                       loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     />
                   </div>

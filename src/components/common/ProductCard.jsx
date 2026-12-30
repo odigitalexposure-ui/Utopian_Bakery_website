@@ -58,6 +58,7 @@ export default function ProductCard({ category, defaultExpanded = false }) {
               src={category.image}
               alt={category.imageAlt || category.name}
               loading="lazy"
+              decoding="async"
               className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
             />
             <div
