@@ -351,7 +351,8 @@
 .bg-ambient-shimmer::after {
   content: '';
   position: absolute;
-  inset-y: 0;
+  top: 0;
+  bottom: 0;
   width: 45%;
   background: linear-gradient(
     90deg,
@@ -490,5 +491,22 @@
 @media (prefers-reduced-motion: reduce) {
   .gold-leaf-flake {
     display: none !important;
+  }
+}
+
+/* Custom 3D luxury cursor (desktop fine pointer only; keeps native I-beam on inputs) */
+@media (pointer: fine) {
+  body.has-luxury-cursor,
+  body.has-luxury-cursor a,
+  body.has-luxury-cursor button,
+  body.has-luxury-cursor [role='button'],
+  body.has-luxury-cursor [role='tab'] {
+    cursor: none;
+  }
+
+  body.has-luxury-cursor input,
+  body.has-luxury-cursor textarea,
+  body.has-luxury-cursor select {
+    cursor: auto;
   }
 }

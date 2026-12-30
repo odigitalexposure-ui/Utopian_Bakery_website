@@ -6,6 +6,7 @@ import Footer from './Footer';
 import FloatingActions from '../common/FloatingActions';
 import ScrollProgress from '../animations/ScrollProgress';
 import GoldLeafRain from '../animations/GoldLeafRain';
+import LuxuryCursor from '../animations/LuxuryCursor';
 
 export default function Layout({ children }) {
   const { pathname } = useLocation();
@@ -22,6 +23,7 @@ export default function Layout({ children }) {
 
   return (
     <div className="flex min-h-screen flex-col bg-[#FFFDF8] text-[#30231F]">
+      <LuxuryCursor />
       <GoldLeafRain />
       <ScrollProgress />
       <Navbar />
