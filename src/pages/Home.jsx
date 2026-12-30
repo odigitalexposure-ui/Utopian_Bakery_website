@@ -293,7 +293,7 @@ export default function Home() {
           </Reveal>
 
           <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {uniqueGalleryItems.map((item, idx) => (
+            {uniqueGalleryItems.slice(0, 3).map((item, idx) => (
               <Reveal key={item.id} delay={idx * 0.08}>
                 <div className="group overflow-hidden rounded-[var(--radius-md)] border border-[#B9935A]/25 bg-[#35151F] shadow-[var(--shadow-soft)]">
                   <div className="aspect-[16/10] overflow-hidden">

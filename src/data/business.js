@@ -44,8 +44,8 @@ export const business = {
 
   // Placeholder asset / integration config keys
   assets: {
-    // Update to imported logo path (e.g., src/assets/logo.png) once supplied by client
-    logoPath: '',
+    // Verified client logo copied from src/assets/images/logo.jpeg
+    logoPath: '/images/logo.jpeg',
     heroVideoDesktop: '/videos/hero.mp4',
     heroVideoMobile: '/videos/hero-mobile.mp4',
     heroPoster: '/images/hero-poster.jpg',
