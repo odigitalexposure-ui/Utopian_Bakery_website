@@ -73,8 +73,20 @@ export default function Services() {
 
   return (
     <>
-      {/* Page Header */}
-      <PageHeroSlider>
+      {/* Page Header — Grand Centered Patisserie Menu Design */}
+      <PageHeroSlider
+        variant="services"
+        images={[
+          {
+            src: '/images/products/img23.jpeg',
+            alt: 'Two-tier chocolate truffle drip cake by Utopian Bakery',
+          },
+          {
+            src: '/images/products/img30.jpeg',
+            alt: 'Two-tier vanilla fresh fruit cake with seasonal berries',
+          },
+        ]}
+      >
         <span className="eyebrow eyebrow-light">Our Bakery Catalogue</span>
         <div className="gold-rule mx-auto my-5" />
         <h1 className="font-display text-[length:var(--text-h1)] font-medium leading-[1.08] text-[#FFFDF8]">

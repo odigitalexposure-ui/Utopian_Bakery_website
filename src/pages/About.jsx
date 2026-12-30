@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import SectionHeading from '../components/common/SectionHeading';
 import Reveal from '../components/animations/Reveal';
+import TiltCard3D from '../components/animations/TiltCard3D';
+import AtelierBgAnimation from '../components/animations/AtelierBgAnimation';
 import ContactCTA from '../components/sections/ContactCTA';
 import PageHeroSlider from '../components/sections/PageHeroSlider';
 import { business } from '../data/business';
@@ -16,32 +18,56 @@ export default function About() {
 
   return (
     <>
-      {/* Page Header */}
-      <PageHeroSlider>
+      {/* Page Header — Bespoke Editorial Atelier Design (3 photos cycling every 2s) */}
+      <PageHeroSlider
+        variant="about"
+        watermark="2023"
+        slideIntervalMs={2000}
+        images={[
+          {
+            src: '/images/products/img48.jpeg',
+            alt: 'Tiered white wedding celebration cake by Utopian Bakery',
+          },
+          {
+            src: '/images/products/img51.jpeg',
+            alt: 'White rose anniversary tiered cake by Utopian Bakery',
+          },
+          {
+            src: '/images/products/img59.jpeg',
+            alt: 'Three-tier pink floral celebration cake by Utopian Bakery',
+          },
+        ]}
+      >
         <span className="eyebrow eyebrow-light">About {business.name}</span>
-        <div className="gold-rule mx-auto my-5" />
+        <div className="gold-rule my-5" />
         <h1 className="font-display text-[length:var(--text-h1)] font-medium leading-[1.08] text-[#FFFDF8]">
           Baked with Care Since {business.establishedDate}
         </h1>
-        <p className="mx-auto mt-5 max-w-2xl text-[length:var(--text-body)] leading-relaxed text-[#F5EBDD]/82">
+        <p className="mt-5 max-w-2xl text-[length:var(--text-body)] leading-relaxed text-[#F5EBDD]/82">
           Founded by {business.owner} in {business.address.city},{' '}
           {business.address.state}.
         </p>
       </PageHeroSlider>
 
-      {/* Our Beginning & Our Journey */}
-      <section className="section-padding bg-[#FFFDF8]">
-        <div className="section-container">
+      {/* Our Beginning & Our Journey (Animated Gold Rings & Sparkles + 3D Gold Border Frame) */}
+      <section className="section-padding relative overflow-hidden bg-[#FFFDF8]">
+        <AtelierBgAnimation />
+        <div className="section-container relative z-10">
           <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
             <Reveal className="lg:col-span-6">
-              <div className="overflow-hidden rounded-[var(--radius-md)] border border-[#B9935A]/30 p-2.5 shadow-[var(--shadow-soft)]">
-                <img
-                  src="/images/signature-creations.jpg"
-                  alt="Utopian Bakery celebration cake and cheesecakes"
-                  loading="lazy"
-                  className="aspect-[16/10] w-full rounded-[var(--radius-sm)] object-cover"
-                />
-              </div>
+              <TiltCard3D maxTilt={5}>
+                <div className="luxury-card-border">
+                  <div className="overflow-hidden rounded-[calc(var(--radius-md)-1.5px)] bg-[#240D15] p-2.5 shadow-[var(--shadow-elevated)]">
+                    <img
+                      src="/images/signature-creations.jpg"
+                      alt="Utopian Bakery celebration cake and cheesecakes"
+                      loading="lazy"
+                      decoding="async"
+                      className="aspect-[16/10] w-full rounded-[var(--radius-sm)] object-cover"
+                    />
+                  </div>
+                </div>
+              </TiltCard3D>
             </Reveal>
 
             <Reveal delay={0.1} className="space-y-8 lg:col-span-6">
@@ -69,27 +95,33 @@ export default function About() {
         </div>
       </section>
 
-      {/* Our Approach to Quality */}
-      <section className="section-padding bg-[#F5EBDD]">
-        <div className="section-container">
+      {/* Our Approach to Quality (Candlelight Glow BG + Luxury Card) */}
+      <section className="section-padding relative overflow-hidden bg-[#F5EBDD]">
+        <div aria-hidden="true" className="bg-ambient-candle" />
+        <div className="section-container relative z-10">
           <Reveal className="mx-auto max-w-3xl text-center">
-            <SectionHeading
-              eyebrow="Our Philosophy"
-              title="Our Approach to Quality"
-            />
-            <p className="mt-6 font-serif-accent text-[clamp(1.15rem,2vw,1.5rem)] italic leading-relaxed text-[#35151F]">
-              &ldquo;{business.story.quality}&rdquo;
-            </p>
-            <p className="mt-5 text-[length:var(--text-body)] leading-relaxed text-[#5C4942]">
-              {business.policies.egglessNote}
-            </p>
+            <div className="luxury-card-border">
+              <div className="rounded-[calc(var(--radius-md)-1.5px)] bg-[#FFFDF8]/90 px-8 py-12 shadow-[var(--shadow-soft)] backdrop-blur-sm sm:px-14">
+                <SectionHeading
+                  eyebrow="Our Philosophy"
+                  title="Our Approach to Quality"
+                />
+                <p className="mt-6 font-serif-accent text-[clamp(1.15rem,2vw,1.5rem)] italic leading-relaxed text-[#35151F]">
+                  &ldquo;{business.story.quality}&rdquo;
+                </p>
+                <p className="mt-5 text-[length:var(--text-body)] leading-relaxed text-[#5C4942]">
+                  {business.policies.egglessNote}
+                </p>
+              </div>
+            </div>
           </Reveal>
         </div>
       </section>
 
-      {/* Customized Cakes & Bakery Collection */}
-      <section className="section-padding bg-[#FFFDF8]">
-        <div className="section-container">
+      {/* Customized Cakes & Bakery Collection (Soft Shimmer BG) */}
+      <section className="section-padding relative overflow-hidden bg-[#FFFDF8]">
+        <div aria-hidden="true" className="bg-ambient-shimmer" />
+        <div className="section-container relative z-10">
           <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
             <Reveal>
               <SectionHeading

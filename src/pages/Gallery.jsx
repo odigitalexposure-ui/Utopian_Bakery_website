@@ -7,6 +7,8 @@ import { galleryItems, uniqueGalleryItems } from '../data/gallery';
 import { productCategories } from '../data/products';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
+const PAGE_SIZE = 12;
+
 export default function Gallery() {
   useDocumentTitle(
     'Gallery — Utopian Bakery | Kolkata',
@@ -14,6 +16,7 @@ export default function Gallery() {
   );
 
   const [activeCategory, setActiveCategory] = useState('all');
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [lightboxIndex, setLightboxIndex] = useState(null);
 
   const availableCategories = useMemo(
@@ -28,6 +31,13 @@ export default function Gallery() {
     if (activeCategory === 'all') return uniqueGalleryItems;
     return galleryItems.filter((item) => item.categoryId === activeCategory);
   }, [activeCategory]);
+
+  const visibleItems = useMemo(
+    () => filteredItems.slice(0, visibleCount),
+    [filteredItems, visibleCount]
+  );
+
+  const hasMore = visibleCount < filteredItems.length;
 
   const activeItem =
     lightboxIndex !== null ? filteredItems[lightboxIndex] || null : null;
@@ -65,21 +75,45 @@ export default function Gallery() {
 
   const handleFilterChange = (id) => {
     setActiveCategory(id);
+    setVisibleCount(PAGE_SIZE);
     setLightboxIndex(null);
   };
 
   return (
     <>
-      {/* Sliding Services Images Page Header */}
-      <PageHeroSlider>
+      {/* Unique Minimal Museum-Exhibition Triptych Header */}
+      <PageHeroSlider
+        variant="gallery"
+        images={[
+          {
+            src: '/images/products/img52.jpeg',
+            alt: 'Red and white alpana wedding cake by Utopian Bakery',
+          },
+          {
+            src: '/images/products/img49.jpeg',
+            alt: 'Royal multi-tier wedding cake by Utopian Bakery',
+          },
+          {
+            src: '/images/products/img69.jpeg',
+            alt: 'Black and white gold feathered celebration cake by Utopian Bakery',
+          },
+        ]}
+      >
         <span className="eyebrow eyebrow-light">Visual Showcase</span>
-        <div className="gold-rule mx-auto my-5" />
-        <h1 className="font-display text-[length:var(--text-h1)] font-medium leading-[1.08] text-[#FFFDF8]">
+        <div className="my-5 flex items-center justify-center gap-3">
+          <span className="h-px w-10 bg-[#D4B584]/70" aria-hidden="true" />
+          <span
+            className="h-2 w-2 rotate-45 border border-[#D4B584]"
+            aria-hidden="true"
+          />
+          <span className="h-px w-10 bg-[#D4B584]/70" aria-hidden="true" />
+        </div>
+        <h1 className="font-display text-[length:var(--text-h1)] font-medium tracking-[0.06em] leading-[1.08] text-[#FFFDF8]">
           Our Gallery
         </h1>
       </PageHeroSlider>
 
-      {/* Pure Image Gallery Grid (No captions or details) */}
+      {/* Pure Image Gallery Grid (Initially 12 images + Load More) */}
       <section className="section-padding bg-[#FAF4EB]">
         <div className="section-container">
           <div
@@ -119,7 +153,7 @@ export default function Gallery() {
           </div>
 
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {filteredItems.map((item, idx) => (
+            {visibleItems.map((item, idx) => (
               <motion.div
                 layout
                 key={item.id}
@@ -151,6 +185,24 @@ export default function Gallery() {
               </motion.div>
             ))}
           </div>
+
+          {/* Load More Control */}
+          {filteredItems.length > PAGE_SIZE && (
+            <div className="mt-12 flex flex-col items-center gap-3 text-center">
+              <p className="font-sans-ui text-[0.78rem] tracking-[0.14em] uppercase text-[#8A594B]">
+                Showing {visibleItems.length} of {filteredItems.length}
+              </p>
+              {hasMore && (
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
+                  className="btn-primary"
+                >
+                  Load More
+                </button>
+              )}
+            </div>
+          )}
         </div>
       </section>
 

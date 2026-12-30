@@ -3,6 +3,9 @@ import { useLocation } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import Navbar from './Navbar';
 import Footer from './Footer';
+import FloatingActions from '../common/FloatingActions';
+import ScrollProgress from '../animations/ScrollProgress';
+import GoldLeafRain from '../animations/GoldLeafRain';
 
 export default function Layout({ children }) {
   const { pathname } = useLocation();
@@ -19,6 +22,8 @@ export default function Layout({ children }) {
 
   return (
     <div className="flex min-h-screen flex-col bg-[#FFFDF8] text-[#30231F]">
+      <GoldLeafRain />
+      <ScrollProgress />
       <Navbar />
       <main className="flex-1">
         {shouldReduceMotion ? (
@@ -35,6 +40,7 @@ export default function Layout({ children }) {
         )}
       </main>
       <Footer />
+      <FloatingActions />
     </div>
   );
 }

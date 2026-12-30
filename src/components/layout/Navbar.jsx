@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Menu, MessageCircle, X } from 'lucide-react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
+import WhatsAppIcon from '../common/WhatsAppIcon';
 import BrandLogo from '../common/BrandLogo';
 import { business } from '../../data/business';
 
@@ -62,12 +63,17 @@ export default function Navbar() {
         {/* Modern Floating Glass Pill Navbar */}
         <nav
           aria-label="Primary navigation"
-          className={`pointer-events-auto flex items-center justify-between gap-3 rounded-full border px-5 py-2.5 backdrop-blur-xl transition-all duration-500 sm:px-6 sm:py-3 ${
+          className={`pointer-events-auto relative flex items-center justify-between gap-3 overflow-hidden rounded-full border px-4 py-2 backdrop-blur-2xl transition-all duration-500 sm:px-6 sm:py-2.5 ${
             useDarkGlass
-              ? 'border-[#D4B584]/30 bg-[#1B0910]/55 shadow-[0_14px_42px_-12px_rgba(0,0,0,0.45)]'
-              : 'border-[#B9935A]/35 bg-[#FFFDF8]/88 shadow-[0_16px_44px_-16px_rgba(53,21,31,0.22)]'
+              ? 'border-[#D4B584]/35 bg-[#1B0910]/60 shadow-[0_18px_48px_-14px_rgba(0,0,0,0.55)]'
+              : 'border-[#B9935A]/40 bg-[#FFFDF8]/92 shadow-[0_18px_48px_-16px_rgba(53,21,31,0.22)]'
           }`}
         >
+          {/* Subtle gold hairline light sheen across navbar bottom */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-10 bottom-0 h-px bg-gradient-to-r from-transparent via-[#D4B584]/55 to-transparent"
+          />
           {/* Left: Brand Mark */}
           <Link
             to="/"
@@ -90,8 +96,8 @@ export default function Navbar() {
                 <NavLink
                   to={link.to}
                   end={link.to === '/'}
-                  className={({ isActive }) =>
-                    `relative block rounded-full px-4 py-1.5 font-sans-ui text-[0.74rem] font-medium tracking-[0.14em] uppercase transition-colors duration-200 ${
+                      className={({ isActive }) =>
+                    `relative block rounded-full px-4 py-1.5 font-sans-ui text-[0.74rem] font-medium tracking-[0.14em] uppercase transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4B584] ${
                       useDarkGlass
                         ? isActive
                           ? 'text-[#1B0910]'
@@ -139,7 +145,7 @@ export default function Navbar() {
                   : 'border-[#35151F] bg-[#35151F] text-[#FFFDF8] hover:bg-[#4A202D]'
               }`}
             >
-              <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+              <WhatsAppIcon className="h-3.5 w-3.5" />
               <span>Enquire</span>
               <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </a>
@@ -199,7 +205,7 @@ export default function Navbar() {
                 rel="noopener noreferrer"
                 className="btn-gold mt-5 w-full rounded-full"
               >
-                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                <WhatsAppIcon className="h-4 w-4" />
                 Enquire on WhatsApp
               </a>
             </motion.div>

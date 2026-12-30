@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronDown, ChevronUp, MessageCircle, Send } from 'lucide-react';
+import { ChevronDown, ChevronUp, Send } from 'lucide-react';
+import WhatsAppIcon from './WhatsAppIcon';
 import { buildWhatsAppUrl } from '../../data/business';
 
 function DetailRow({ label, values }) {
@@ -42,14 +43,15 @@ export default function ProductCard({ category, defaultExpanded = false }) {
   );
 
   return (
-    <motion.article
-      layout
-      initial={{ opacity: 0, y: 14 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: 10 }}
-      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-      className="group flex h-full flex-col overflow-hidden rounded-[var(--radius-md)] border border-[#B9935A]/25 bg-[#FFFDF8] shadow-[var(--shadow-soft)] transition-shadow duration-300 hover:shadow-[var(--shadow-elevated)]"
-    >
+    <div className="luxury-card-border h-full">
+      <motion.article
+        layout
+        initial={{ opacity: 0, y: 14 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: 10 }}
+        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+        className="group flex h-full flex-col overflow-hidden rounded-[calc(var(--radius-md)-1.5px)] bg-[#FFFDF8] shadow-[var(--shadow-soft)]"
+      >
       {/* Visual header (or refined typographic fallback if no verified image) */}
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#35151F]">
         {category.image ? (
@@ -180,12 +182,13 @@ export default function ProductCard({ category, defaultExpanded = false }) {
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-1.5 rounded-sm border border-[#35151F]/30 px-3 py-2.5 font-sans-ui text-[0.7rem] font-semibold tracking-[0.14em] uppercase text-[#35151F] transition-colors hover:border-[#35151F] hover:bg-[#35151F] hover:text-[#FFFDF8]"
             >
-              <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+              <WhatsAppIcon className="h-3.5 w-3.5" />
               WhatsApp
             </a>
           </div>
         </div>
       </div>
     </motion.article>
+    </div>
   );
 }

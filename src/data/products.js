@@ -154,8 +154,8 @@ export const productCategories = [
     shortDescription:
       'Chocolate brownies offered plain or with white chocolate chips, chocolate chips, and optional spread.',
     featured: true,
-    image: '/images/artisan-finale.jpg',
-    imageAlt: 'Chocolate brownies drizzled on dark matte ceramic plate',
+    image: '/images/brownies-card.jpg',
+    imageAlt: 'Fudgy chocolate-chip brownies with glossy chocolate drizzle on dark ceramic plate',
     flavours: ['Chocolate'],
     variations: [],
     designs: [],

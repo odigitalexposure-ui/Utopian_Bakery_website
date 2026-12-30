@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { Mail, MapPin, MessageCircle, Phone, Truck } from 'lucide-react';
+import { Mail, MapPin, Phone, Truck } from 'lucide-react';
+import WhatsAppIcon from '../components/common/WhatsAppIcon';
 import Reveal from '../components/animations/Reveal';
 import PageHeroSlider from '../components/sections/PageHeroSlider';
 import { buildWhatsAppUrl, business } from '../data/business';
@@ -97,14 +98,22 @@ export default function Contact() {
 
   return (
     <>
-      {/* Page Header */}
-      <PageHeroSlider>
+      {/* Page Header — Boutique Concierge Split Design */}
+      <PageHeroSlider
+        variant="contact"
+        images={[
+          {
+            src: '/images/products/img54.jpeg',
+            alt: 'Gold and red rose anniversary cake by Utopian Bakery',
+          },
+        ]}
+      >
         <span className="eyebrow eyebrow-light">Get In Touch</span>
-        <div className="gold-rule mx-auto my-5" />
+        <div className="gold-rule my-5" />
         <h1 className="font-display text-[length:var(--text-h1)] font-medium leading-[1.08] text-[#FFFDF8]">
           Contact &amp; Enquiry
         </h1>
-        <p className="mx-auto mt-5 max-w-2xl text-[length:var(--text-body)] leading-relaxed text-[#F5EBDD]/82">
+        <p className="mt-5 max-w-xl text-[length:var(--text-body)] leading-relaxed text-[#F5EBDD]/82">
           Reach out directly by phone, email, or WhatsApp — or complete the
           enquiry form to open a structured message in WhatsApp.
         </p>
@@ -206,7 +215,7 @@ export default function Contact() {
                     rel="noopener noreferrer"
                     className="btn-gold flex-1"
                   >
-                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                    <WhatsAppIcon className="h-4 w-4" />
                     WhatsApp
                   </a>
                 </div>
@@ -439,7 +448,7 @@ export default function Contact() {
                 </p>
 
                 <button type="submit" className="btn-primary mt-7 w-full sm:w-auto">
-                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  <WhatsAppIcon className="h-4 w-4" />
                   Continue Enquiry on WhatsApp
                 </button>
               </form>

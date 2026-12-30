@@ -61,7 +61,7 @@ export const business = {
     instagram:
       'https://www.instagram.com/chandana_homebaker?dmpr=ZDM1M2x2MTU0ajRr&utm_source=qr',
     google: '',
-    facebook: '',
+    facebook: 'https://www.facebook.com/share/1N4BVkefRi/?mibextid=wwXIfr',
   },
 
   // Faithful business story from the client brief
